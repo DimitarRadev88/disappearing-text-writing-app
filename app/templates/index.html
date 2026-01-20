@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100" data-bs-theme="auto">
+{% include 'head.html' %}
+<body class="d-flex flex-column h-100">
+{% include 'theme-select.html' %}
+
+{% include 'header.html' %}
+<main class="flex-shrink-0">
+
+    <div class="px-4 py-5 my-5 text-center">
+        <h1 class="display-5 fw-bold text-body-emphasis">Disappearing Text Writing App</h1>
+        <div class="col-lg-6 mx-auto">
+            {% if current_user.is_authenticated %}
+            <p class="lead mb-4">
+                Welcome, {{ current_user.username }}<!doctype html>
+            </p>
+            {% endif %}
+            <p class="lead mb-4">
+                Don't stop writing, or do, whatever!
+            </p>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <button onclick="showApp()" class="btn btn-outline-danger btn-lg px-4">
+                    Start Writing
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="app">
+        <div id="div1"></div>
+        <button id="close-button" class="theme-button" onclick="hideApp()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                 stroke="currentColor" width="24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <div class="area">
+            <textarea class="h-100" name="area" id="area" cols="80" rows="1" placeholder="Start typing"></textarea>
+        </div>
+        <button id="theme-button" class="theme-button" onclick="switchColors()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" height="24" width="24">
+                <path fill-rule="evenodd"
+                      d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z"
+                      clip-rule="evenodd"></path>
+            </svg>
+        </button>
+    </div>
+
+</main>
+{% include 'footer.html' %}
