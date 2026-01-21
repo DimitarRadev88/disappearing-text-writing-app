@@ -88,7 +88,5 @@ def do_sign_out():
     return redirect(url_for("get_sign_in"))
 
 
-
-
 if __name__ == "__main__":
     app.run(debug=True)

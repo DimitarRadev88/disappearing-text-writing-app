@@ -80,44 +80,67 @@ body {
   text-decoration: none;
 }
 
-.app {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
+#app {
+    display: none;
+    position: fixed;
+    z-index: 1;
     left: 0;
     top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: #fffefa;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: linear-gradient(#fffefa, #fffefa, #fffefa);
+    color: #4d555f;
 }
 
-.app * {
-    background-color: #fffefa;
+#app * {
+    background: transparent;
     border: none;
     outline: none;
+    color: #4d555f;
 }
 
-.area {
+.area-container {
     margin: 100px auto;
+    caret-color: red;
 }
 
-.area textarea {
+#area {
     resize: none;
+    color: #4d555f;
 }
 
-.app > button {
+#app button {
     padding: 50px;
     height: 50px;
     margin: 50px;
+    background: transparent;
 }
 
 
-.app.nightmode {
-    background-color: #1a2026;
+#app.nightmode {
+    background: linear-gradient(#1a2026, #1a2026, #1a2026);
 }
 
-.app.nightmode * {
-    background-color: #1a2026;
-    color: #4d555f;
+#progress-bar-container {
+    background-color: #fffefa;
+    height: 5px;
+    width: 100%;
+}
+
+#progress-bar {
+    background-color: black;
+    height: 100%;
+    width: 0%;
+}
+
+#failed {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
 }

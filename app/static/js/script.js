@@ -1,62 +1,160 @@
+const RED = 77;
+const GREEN = 85;
+const BLUE = 95;
+const LIGHT_GREEN = 254;
+const LIGHT_BLUE = 250;
+const NIGHT_RED = 26;
+const NIGHT_GREEN = 32;
+const NIGHT_BLUE = 38;
+const NIGHT_BACKGROUND = "#1a2026";
+const LIGHT_BACKGROUND = "#fffefa";
+
+const APP = document.getElementById("app");
+const TEXT_AREA = document.getElementById("area");
+const THEME_SELECT = document.getElementsByClassName("dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle")[0];
+const HEADER = document.getElementsByTagName("header")[0];
+const FAILED = document.getElementById("failed");
+const PROGRESS_BAR = document.getElementById("progress-bar")
+
+let inactivityInterval = null;
+let progressBarUpdateInterval = null;
+let changeColorInterval = null;
+let writingTimePassed = 0;
+let blur = 0;
+let timePassed = 0;
+let red = RED;
+let linearGreen = LIGHT_GREEN;
+let linearBlue = LIGHT_BLUE;
+let linearRed = NIGHT_RED
+
 function showApp() {
-    const app = document.getElementsByClassName("app")[0];
-    app.style.display = "flex";
-    app.classList.add("d-flex");
-    app.classList.add("justify-content-between");
-    const header = document.getElementsByTagName("header")[0];
-    header.style.display = "none";
-    const themeSelect = document.getElementsByClassName("dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle")[0];
-    themeSelect.style.display = "none";
+    APP.classList.add("d-flex", "flex-column");
+    HEADER.style.display = "none";
+    THEME_SELECT.style.display = "none";
 }
 
 function hideApp() {
-    const app = document.getElementsByClassName("app")[0];
-    app.style.display = "none";
-    app.classList.remove("d-flex");
-    const header = document.getElementsByTagName("header")[0];
-    header.style.display = "block";
-
-    const themeSelect = document.getElementsByClassName("dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle")[0];
-    themeSelect.style.display = "block";
+    APP.style.display = "none";
+    APP.classList.remove("d-flex",);
+    HEADER.style.display = "block";
+    THEME_SELECT.style.display = "block";
 }
 
-function switchColors() {
-    const app = document.getElementsByClassName("app")[0];
+function reloadApp() {
+    clearIntervals();
+    resetProgressBar();
+    clearApp();
+    hideFailed();
+    showApp();
+}
 
-    if (app.classList.contains("nightmode")) {
-        app.classList.remove("nightmode");
+function showFailed() {
+    FAILED.classList.add("d-flex",);
+    HEADER.style.display = "none";
+    THEME_SELECT.style.display = "none";
+}
+
+function hideFailed() {
+    FAILED.style.display = "none";
+    FAILED.classList.remove("d-flex");
+    HEADER.style.display = "block";
+    THEME_SELECT.style.display = "block";
+}
+
+
+
+function updateProgressBar() {
+    writingTimePassed += 0.1;
+    PROGRESS_BAR.style.width = `${(writingTimePassed / 300) * 100}%`;
+}
+
+function resetProgressBar() {
+    writingTimePassed = 0;
+    PROGRESS_BAR.style.width = "0%";
+    PROGRESS_BAR.style.background = `rgb(${RED}, ${GREEN}, ${BLUE})`;
+}
+
+function fail() {
+    hideApp();
+    showFailed();
+}
+
+function clearIntervals() {
+    clearInterval(changeColorInterval);
+    clearInterval(inactivityInterval);
+    clearInterval(progressBarUpdateInterval);
+}
+
+function resetAppBackground() {
+    if (APP.classList.contains("nightmode")) {
+        APP.style.background = NIGHT_BACKGROUND;
     } else {
-        app.classList.add("nightmode");
+        APP.style.background = LIGHT_BACKGROUND;
+    }
+
+    APP.style.filter = "blur(0px)";
+}
+
+function clearApp() {
+    resetAppBackground();
+    hideApp();
+    TEXT_AREA.value = "";
+    clearIntervals();
+}
+
+function exitApp() {
+    clearApp();
+    resetProgressBar();
+}
+
+function switchColorMode() {
+    if (APP.classList.contains("nightmode")) {
+        APP.classList.remove("nightmode");
+        APP.style.background = LIGHT_BACKGROUND;
+    } else {
+        APP.classList.add("nightmode");
+        APP.style.background = NIGHT_BACKGROUND;
     }
 }
 
-let time = null;
-let timePassed = 0;
+function updateInactivity() {
+    if (timePassed++ >= 10) {
+        clearApp();
+        fail();
+    }
+}
 
-const app = document.getElementsByClassName("app")[0];
-app.addEventListener("keydown", (event) => {
-        clearInterval(time);
+function changeColors() {
+    blur += 0.03;
+    red += 5;
+    APP.style.filter = `blur(${blur}px)`;
+    ++linearRed
+    --linearGreen
+    --linearBlue
+    if (APP.classList.contains("nightmode")) {
+        let sideColor = `rgb(${linearRed}, ${NIGHT_GREEN}, ${NIGHT_BLUE})`;
+        APP.style.background = `linear-gradient(${sideColor}, ${NIGHT_BACKGROUND}, ${sideColor})`;
+    } else {
+        let sideColor = `rgb(255, ${linearGreen}, ${linearBlue})`;
+        APP.style.background = `linear-gradient(${sideColor}, ${LIGHT_BACKGROUND}, ${sideColor})`;
+    }
+    PROGRESS_BAR.style.background = `rgb(${red}, ${GREEN},${BLUE})`;
+}
+
+APP.addEventListener("keydown", (event) => {
+        clearIntervals();
+        blur = 0;
         timePassed = 0;
-        time = setInterval(() => {
-            console.log(timePassed++)
-            if (timePassed >= 5) {
-                console.log("END");
-                clearInterval(time);
-                hideApp();
-                clearText();
-            }
-        }, 1000);
+        red = RED;
+        linearRed = NIGHT_RED
+        linearGreen = LIGHT_GREEN;
+        linearBlue = LIGHT_BLUE;
 
+
+        changeColorInterval = setInterval(changeColors, 150);
+        progressBarUpdateInterval = setInterval(updateProgressBar, 100);
+        inactivityInterval = setInterval(updateInactivity, 1000);
     }
 )
 
-function clearText() {
-    document.getElementById("area").value = "";
-}
-
-//app.addEventListener("keydown", (event) => {
-//        clearInterval(time);
-//        timePassed = 0;
-//    }
-//)
 
