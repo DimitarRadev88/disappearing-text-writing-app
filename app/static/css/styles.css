@@ -80,46 +80,30 @@ body {
   text-decoration: none;
 }
 
-#app {
-    display: none;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background: linear-gradient(#fffefa, #fffefa, #fffefa);
-    color: #4d555f;
+.area-container {
+    margin: 100px auto;
 }
 
-#app * {
+#area {
+    resize: none;
+    caret-color: red;
+}
+
+#area, button.transparent{
     background: transparent;
     border: none;
     outline: none;
     color: #4d555f;
 }
 
-.area-container {
-    margin: 100px auto;
-    caret-color: red;
-}
-
-#area {
-    resize: none;
-    color: #4d555f;
-}
-
-#app button {
+#app button.transparent {
     padding: 50px;
     height: 50px;
     margin: 50px;
-    background: transparent;
 }
 
-
 #app.nightmode {
-    background: linear-gradient(#1a2026, #1a2026, #1a2026);
+    background: #1a2026;
 }
 
 #progress-bar-container {
@@ -134,7 +118,7 @@ body {
     width: 0%;
 }
 
-#failed {
+#failed, #app {
     display: none;
     position: fixed;
     z-index: 1;
@@ -143,4 +127,9 @@ body {
     width: 100%;
     height: 100%;
     overflow: auto;
+}
+
+#app {
+    background: #fffefa;
+    color: #4d555f;
 }

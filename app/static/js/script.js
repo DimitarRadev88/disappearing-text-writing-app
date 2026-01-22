@@ -46,6 +46,11 @@ function reloadApp() {
     clearApp();
     hideFailed();
     showApp();
+    APP.scrollTop = 0;
+    document.getElementById("start-again").style.display = "none";
+    document.getElementById("start-again").disabled = true;
+    document.getElementById("download-button").style.display = "none";
+    document.getElementById("download-button").disabled = true;
 }
 
 function showFailed() {
@@ -61,14 +66,26 @@ function hideFailed() {
     THEME_SELECT.style.display = "block";
 }
 
-
-
 function updateProgressBar() {
     writingTimePassed += 0.1;
     PROGRESS_BAR.style.width = `${(writingTimePassed / 300) * 100}%`;
+    if (writingTimePassed >= 300) {
+        clearIntervals();
+        endWritingSession();
+    }
+}
+
+function endWritingSession() {
+    document.getElementById("progress-bar-container").style.display = "none";
+    document.getElementById("start-again").style.display = "block";
+    document.getElementById("start-again").disabled = false;
+    document.getElementById("download-button").style.display = "inline";
+    document.getElementById("download-button").disabled = false;
+    setupDownload();
 }
 
 function resetProgressBar() {
+    document.getElementById("progress-bar-container").style.display = "block";
     writingTimePassed = 0;
     PROGRESS_BAR.style.width = "0%";
     PROGRESS_BAR.style.background = `rgb(${RED}, ${GREEN}, ${BLUE})`;
@@ -117,6 +134,26 @@ function switchColorMode() {
     }
 }
 
+function setupDownload() {
+    const text = TEXT_AREA.value;
+    const textFile = new Blob([text], { type: "text/plain" });
+    const fileName = "text-file.txt";
+
+    downloadLink = document.getElementById("download-link")
+    downloadLink.download = fileName;
+    downloadLink.href = window.URL.createObjectURL(textFile);
+}
+
+function downloadFile() {
+    downloadLink = document.getElementById("download-link").click()
+}
+
+function clearDownloadLink() {
+    downloadLink = document.getElementById("download-link")
+    downloadLink.download = "";
+    downloadLink.href = "";
+}
+
 function updateInactivity() {
     if (timePassed++ >= 10) {
         clearApp();
@@ -142,18 +179,20 @@ function changeColors() {
 }
 
 APP.addEventListener("keydown", (event) => {
-        clearIntervals();
-        blur = 0;
-        timePassed = 0;
-        red = RED;
-        linearRed = NIGHT_RED
-        linearGreen = LIGHT_GREEN;
-        linearBlue = LIGHT_BLUE;
 
+        if (writingTimePassed < 300) {
+            clearIntervals();
+            blur = 0;
+            timePassed = 0;
+            red = RED;
+            linearRed = NIGHT_RED
+            linearGreen = LIGHT_GREEN;
+            linearBlue = LIGHT_BLUE;
 
-        changeColorInterval = setInterval(changeColors, 150);
-        progressBarUpdateInterval = setInterval(updateProgressBar, 100);
-        inactivityInterval = setInterval(updateInactivity, 1000);
+            changeColorInterval = setInterval(changeColors, 150);
+            progressBarUpdateInterval = setInterval(updateProgressBar, 100);
+            inactivityInterval = setInterval(updateInactivity, 1000);
+        }
     }
 )
 

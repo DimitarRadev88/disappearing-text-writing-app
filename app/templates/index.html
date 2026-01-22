@@ -5,8 +5,9 @@
 {% include 'theme-select.html' %}
 
 {% include 'header.html' %}
-<main class="flex-shrink-0">
 
+<main class="flex-shrink-0">
+{% include 'flashed-messages.html' %}
     <div class="px-4 py-5 my-5 text-center">
         <h1 class="display-5 fw-bold text-body-emphasis">Disappearing Text Writing App</h1>
         <div class="col-lg-6 mx-auto">
@@ -30,21 +31,19 @@
         <div id="progress-bar-container" class="flex-shrink-0">
             <div id="progress-bar"></div>
         </div>
-        <div id="container" class="d-flex justify-content-between">
+        <header class="d-flex justify-content-between">
             <div>
-                <button id="close-button" class="theme-button" onclick="exitApp()">
+                <button id="close-button" class="theme-button transparent" onclick="exitApp()">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                          stroke="currentColor" width="24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
-
-            <div class="area-container">
-                <textarea name="area" id="area" cols="80" rows="50" placeholder="Start typing"></textarea>
-            </div>
             <div>
-                <button id="theme-button" class="theme-button" onclick="switchColorMode()">
+                <button id="download-button" class="theme-button transparent" style="display: none;" disabled="" onclick="downloadFile()">DownloadFile</button>
+                <a id="download-link" href="" style="display: none;" ></a>
+                <button id="theme-button" class="theme-button transparent" onclick="switchColorMode()">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" height="24"
                          width="24">
                         <path fill-rule="evenodd"
@@ -53,16 +52,24 @@
                     </svg>
                 </button>
             </div>
+        </header>
+        <div id="container" class="d-flex justify-content-between">
+            <div class="d-flex flex-column area-container">
+                <textarea name="area" id="area" cols="80" rows="50" placeholder="Start typing"></textarea>
+                <button id="start-again" class="btn btn-outline-danger btn-lg px-4" style="display: none;" disabled="" onclick="reloadApp()">Start Again</button>
+            </div>
         </div>
+
     </div>
 
-    <div id="failed" class=" flex-column justify-content-center align-items-between bg-danger">
+    <div id="failed" class="flex-column justify-content-center align-items-between bg-danger">
         <div class="px-4 py-5 my-5 text-center">
             <h1 class="text text-center text-white bg-danger">You Failed!</h1>
             <button class="btn btn-outline-light btn-lg px-4" onclick="reloadApp()">Try Again</button>
         </div>
-
     </div>
+
+
 
 </main>
 {% include 'footer.html' %}

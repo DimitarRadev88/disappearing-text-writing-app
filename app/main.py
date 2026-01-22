@@ -1,4 +1,4 @@
-from flask import Flask, render_template, flash, redirect, url_for
+from flask import Flask, render_template, flash, redirect, url_for, request
 from flask_bcrypt import Bcrypt
 from flask_bootstrap import Bootstrap5
 from flask_login import LoginManager, login_user, logout_user
@@ -7,7 +7,7 @@ import keyboard
 
 from database import db
 from form import SignIn, SignUp
-from model import User
+from model import User, UserText
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "top secret"
